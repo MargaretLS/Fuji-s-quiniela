@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quiniela de Fuji</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero card">
+      <p class="eyebrow">Mundial 2026</p>
+      <h1>Quiniela de Fuji</h1>
+      <p>Registra tu pronóstico. Las apuestas permanecerán ocultas hasta que se publiquen los resultados.</p>
+      <div class="teams"><span id="teamAName">Equipo A</span><span>vs</span><span id="teamBName">Equipo B</span></div>
+    </section>
+
+    <section id="closedBox" class="card hidden">
+      <h2>Quiniela cerrada</h2>
+      <p>Ya no se pueden registrar nuevas respuestas.</p>
+    </section>
+
+    <section id="formCard" class="card">
+      <h2>Registrar quiniela</h2>
+      <form id="betForm">
+        <label>Nombre y/o apodo
+          <input name="name" type="text" required maxlength="80" placeholder="Ej. Ana, Pepe, Tío Luis" />
+        </label>
+
+        <fieldset>
+          <legend>1. ¿Qué selección mete el primer gol?</legend>
+          <label><input type="radio" name="firstGoal" value="A" required /> <span class="teamA">Equipo A</span></label>
+          <label><input type="radio" name="firstGoal" value="B" /> <span class="teamB">Equipo B</span></label>
+          <label><input type="radio" name="firstGoal" value="none" /> No hay gol</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. ¿Cuál será el marcador final del tiempo regular?</legend>
+          <div class="score-row">
+            <label><span class="teamA">Equipo A</span><input name="scoreA" type="number" min="0" max="20" required /></label>
+            <label><span class="teamB">Equipo B</span><input name="scoreB" type="number" min="0" max="20" required /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. ¿Quién clasifica?</legend>
+          <label><input type="radio" name="classifies" value="A" required /> <span class="teamA">Equipo A</span></label>
+          <label><input type="radio" name="classifies" value="B" /> <span class="teamB">Equipo B</span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. ¿Se irán a tiempo extra?</legend>
+          <label><input type="radio" name="extraTime" value="yes" required /> Sí</label>
+          <label><input type="radio" name="extraTime" value="no" /> No</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. ¿Habrá penales para definir quién gana?</legend>
+          <label><input type="radio" name="penalties" value="yes" required /> Sí</label>
+          <label><input type="radio" name="penalties" value="no" /> No</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. ¿Cuántos goles meterá Mbappé?</legend>
+          <input name="mbappeGoals" type="number" min="0" max="10" required />
+        </fieldset>
+
+        <fieldset>
+          <legend>7. ¿Fuji acertará al marcador? — pregunta 2</legend>
+          <label><input type="radio" name="fujiExactScore" value="yes" required /> Sí</label>
+          <label><input type="radio" name="fujiExactScore" value="no" /> No</label>
+        </fieldset>
+
+        <button type="submit">Guardar quiniela</button>
+      </form>
+      <p id="message" class="message"></p>
+    </section>
+
+    <section id="rankingCard" class="card hidden">
+      <h2>Resultados publicados</h2>
+      <div id="ranking"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

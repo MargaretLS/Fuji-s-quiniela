@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Quiniela de Fuji</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="hero card">
+      <p class="eyebrow">Panel privado</p>
+      <h1>Quiniela de Fuji</h1>
+      <p>Administración de equipos, apuestas, resultados y ranking.</p>
+    </section>
+
+    <section id="loginCard" class="card">
+      <h2>Entrar como administradora</h2>
+      <form id="loginForm">
+        <label>PIN
+          <input id="pin" type="password" required placeholder="PIN de administrador" />
+        </label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p id="loginMsg" class="message"></p>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <section class="card">
+        <h2>Configuración</h2>
+        <form id="settingsForm">
+          <label>Selección A
+            <input name="teamA" type="text" required />
+          </label>
+          <label>Selección B
+            <input name="teamB" type="text" required />
+          </label>
+          <label class="check"><input name="open" type="checkbox" /> Quiniela abierta</label>
+          <label class="check"><input name="resultsPublished" type="checkbox" /> Resultados publicados</label>
+          <button type="submit">Guardar configuración</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Capturar resultados reales</h2>
+        <form id="resultsForm">
+          <fieldset>
+            <legend>1. ¿Qué selección mete el primer gol?</legend>
+            <label><input type="radio" name="firstGoal" value="A" required /> <span class="teamA">Equipo A</span></label>
+            <label><input type="radio" name="firstGoal" value="B" /> <span class="teamB">Equipo B</span></label>
+            <label><input type="radio" name="firstGoal" value="none" /> No hay gol</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. ¿Cuál será el marcador final del tiempo regular?</legend>
+            <div class="score-row">
+              <label><span class="teamA">Equipo A</span><input name="scoreA" type="number" min="0" max="20" required /></label>
+              <label><span class="teamB">Equipo B</span><input name="scoreB" type="number" min="0" max="20" required /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. ¿Quién clasifica?</legend>
+            <label><input type="radio" name="classifies" value="A" required /> <span class="teamA">Equipo A</span></label>
+            <label><input type="radio" name="classifies" value="B" /> <span class="teamB">Equipo B</span></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. ¿Se irán a tiempo extra?</legend>
+            <label><input type="radio" name="extraTime" value="yes" required /> Sí</label>
+            <label><input type="radio" name="extraTime" value="no" /> No</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. ¿Habrá penales para definir quién gana?</legend>
+            <label><input type="radio" name="penalties" value="yes" required /> Sí</label>
+            <label><input type="radio" name="penalties" value="no" /> No</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>6. ¿Cuántos goles meterá Mbappé?</legend>
+            <input name="mbappeGoals" type="number" min="0" max="10" required />
+          </fieldset>
+
+          <fieldset>
+            <legend>7. ¿Fuji acertará al marcador? — pregunta 2</legend>
+            <label><input type="radio" name="fujiExactScore" value="yes" required /> Sí</label>
+            <label><input type="radio" name="fujiExactScore" value="no" /> No</label>
+          </fieldset>
+
+          <button type="submit">Guardar resultados</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Apuestas registradas</h2>
+        <p id="count"></p>
+        <div id="bets"></div>
+      </section>
+
+      <section class="card danger-zone">
+        <h2>Reiniciar prueba</h2>
+        <p>Borra todas las apuestas y resultados. Úsalo solo para limpiar pruebas.</p>
+        <button id="resetBtn" class="danger">Borrar todo y reiniciar</button>
+      </section>
+    </section>
+  </main>
+  <script src="/admin.js"></script>
+</body>
+</html>
