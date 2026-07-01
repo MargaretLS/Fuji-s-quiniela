@@ -1,0 +1,15 @@
+{
+  "name": "quiniela-de-fuji",
+  "version": "1.0.0",
+  "description": "Quiniela de Fuji para evento privado",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
