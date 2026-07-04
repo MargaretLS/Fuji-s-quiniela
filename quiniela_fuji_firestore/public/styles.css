@@ -91,3 +91,14 @@ button.password-toggle {
   line-height: 1;
 }
 button.password-toggle:hover { background: #f1f5f9; }
+
+/* Campos numéricos: captura manual, sin controles de incremento/decremento */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
