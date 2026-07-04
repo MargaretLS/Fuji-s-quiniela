@@ -1,0 +1,16 @@
+{
+  "name": "quiniela-de-fuji-firestore",
+  "version": "2.0.0",
+  "description": "Quiniela de Fuji con almacenamiento persistente en Firebase Firestore",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
