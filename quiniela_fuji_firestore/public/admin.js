@@ -153,6 +153,21 @@ function renderBets() {
   `).join('') : '<p>No hay apuestas registradas.</p>';
 }
 
+
+const togglePinButton = $('#togglePin');
+if (togglePinButton) {
+  togglePinButton.addEventListener('click', () => {
+    const pinInput = $('#pin');
+    const showing = pinInput.type === 'text';
+    pinInput.type = showing ? 'password' : 'text';
+    togglePinButton.textContent = showing ? '👁' : '🙈';
+    togglePinButton.setAttribute('aria-label', showing ? 'Mostrar PIN' : 'Ocultar PIN');
+    togglePinButton.setAttribute('title', showing ? 'Mostrar PIN' : 'Ocultar PIN');
+    pinInput.focus();
+    pinInput.setSelectionRange(pinInput.value.length, pinInput.value.length);
+  });
+}
+
 $('#loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   pin = $('#pin').value.trim();

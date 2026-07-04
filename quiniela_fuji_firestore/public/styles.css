@@ -68,3 +68,26 @@ button.danger { background: var(--danger); }
 .tiebreak-section h3 { margin-top: 0; color: #92400e; }
 .tiebreak-section fieldset { background: white; }
 .tiebreak-inline { margin: 12px 0; padding: 10px 12px; border-left: 4px solid #d97706; background: #fffbeb; border-radius: 8px; }
+
+.password-wrap {
+  position: relative;
+  display: block;
+}
+.password-wrap input {
+  padding-right: 52px;
+}
+button.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-42%);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+}
+button.password-toggle:hover { background: #f1f5f9; }

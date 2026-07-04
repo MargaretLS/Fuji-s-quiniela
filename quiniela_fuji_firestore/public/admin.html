@@ -18,7 +18,10 @@
       <h2>Entrar como administradora</h2>
       <form id="loginForm">
         <label>PIN
-          <input id="pin" type="password" required placeholder="PIN de administrador" />
+          <span class="password-wrap">
+            <input id="pin" type="password" required placeholder="PIN de administrador" autocomplete="current-password" />
+            <button id="togglePin" class="password-toggle" type="button" aria-label="Mostrar PIN" title="Mostrar PIN">👁</button>
+          </span>
         </label>
         <button type="submit">Entrar</button>
       </form>

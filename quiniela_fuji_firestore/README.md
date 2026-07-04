@@ -113,3 +113,7 @@ La app incluye dos preguntas separadas que no suman puntos:
 2. Total de tiros de esquina del partido.
 
 El ranking se ordena por: puntos totales, menor diferencia en el minuto del primer gol y, si continúa el empate, menor diferencia en tiros de esquina. Si persiste el empate tras ambos criterios, se muestran ganadores empatados.
+
+
+## PIN visible
+El acceso de administrador incluye un botón de ojo para mostrar u ocultar el PIN antes de entrar.
